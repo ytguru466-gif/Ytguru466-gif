@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Game</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:#222;
+}
+canvas{
+  display:block;
+  background:#555;
+  margin:auto;
+}
+#controls{
+ position:fixed;
+ bottom:20px;
+ width:100%;
+ text-align:center;
+}
+button{
+ font-size:25px;
+ padding:15px 25px;
+ margin:5px;
+ border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<div id="controls">
+<button onclick="move(-1)">⬅️</button>
+<button onclick="speed()">🚗</button>
+<button onclick="move(1)">➡️</button>
+</div>
+
+<script>
+
+let c=document.getElementById("game");
+let ctx=c.getContext("2d");
+
+let car={
+ x:180,
+ y:500,
+ w:40,
+ h:80,
+ speed:5
+};
+
+let enemy={
+ x:Math.random()*350,
+ y:-100,
+ w:40,
+ h:80,
+ speed:5
+};
+
+let road=0;
+
+function draw(){
+
+ctx.clearRect(0,0,400,600);
+
+// road
+ctx.fillStyle="black";
+ctx.fillRect(50,0,300,600);
+
+// lines
+ctx.fillStyle="white";
+for(let i=0;i<600;i+=60){
+ ctx.fillRect(195,i+road,10,30);
+}
+road+=5;
+if(road>60) road=0;
+
+
+// enemy
+ctx.fillStyle="red";
+ctx.fillRect(enemy.x,enemy.y,enemy.w,enemy.h);
+
+enemy.y+=enemy.speed;
+
+if(enemy.y>600){
+ enemy.y=-100;
+ enemy.x=Math.random()*310+50;
+}
+
+
+// player car
+ctx.fillStyle="blue";
+ctx.fillRect(car.x,car.y,car.w,car.h);
+
+
+// collision
+if(
+car.x<enemy.x+enemy.w &&
+car.x+car.w>enemy.x &&
+car.y<enemy.y+enemy.h &&
+car.y+car.h>enemy.y
+){
+ alert("Game Over");
+ location.reload();
+}
+
+requestAnimationFrame(draw);
+}
+
+function move(dir){
+ car.x+=dir*30;
+
+ if(car.x<50) car.x=50;
+ if(car.x>310) car.x=310;
+}
+
+function speed(){
+ enemy.speed+=1;
+}
+
+draw();
+
+</script>
+
+</body>
+  </html>
